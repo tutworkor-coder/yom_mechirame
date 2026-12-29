@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173d35">
+  <meta name="description" content="מערכת צפייה וניהול מידע ליום המכירה">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>יום המכירה | לוח בקרה</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">י</div>
+      <div><strong>יום המכירה</strong><span>לוח בקרה · כיתה ו׳</span></div>
+    </div>
+    <button id="refreshBtn" class="refresh" type="button" aria-label="רענון נתונים">↻ <span>רענון</span></button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">מערכת ועד השכבה</p>
+      <h1>כל ההרשמות,<br><em>במקום אחד.</em></h1>
+      <p class="sub">תצוגה מסודרת של השיבוצים ליום המכירה, המתעדכנת מול Google Sheets.</p>
+      <div class="updated"><span class="live-dot"></span><span id="status">מתחבר לגיליון…</span></div>
+    </section>
+
+    <section class="stats" aria-label="סיכום הרשמות">
+      <article class="stat-card dark"><span>פריטים ששובצו</span><strong id="assignedCount">—</strong><small>עם שם משפחה / הורה</small></article>
+      <article class="stat-card"><span>ממתינים לשיבוץ</span><strong id="waitingCount">—</strong><small>ללא שם משובץ</small></article>
+      <article class="stat-card"><span>סה״כ שורות</span><strong id="totalCount">—</strong><small>פריטים ותפקידים</small></article>
+    </section>
+
+    <section class="toolbar">
+      <div class="section-heading"><div><p class="eyebrow">מאגר השיבוצים</p><h2>כל הפריטים</h2></div><span id="resultCount" class="result-count"></span></div>
+      <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="חיפוש פריט או שם…" autocomplete="off"></label>
+      <div id="categoryFilters" class="filters"></div>
+    </section>
+
+    <section id="itemsList" class="items-list" aria-live="polite">
+      <div class="loading"><span class="spinner"></span>טוען נתונים מהגיליון…</div>
+    </section>
+
+    <footer><span>מקור הנתונים: Google Sheets</span><span>מצב צפייה בלבד</span></footer>
+  </main>
+  <nav class="bottom-nav"><a class="active" href="#top" aria-current="page"><b>⌂</b>ראשי</a><a href="#itemsList"><b>▤</b>שיבוצים</a><button id="navRefresh" type="button"><b>↻</b>רענון</button></nav>
+  <script src="app.js"></script>
+</body>
+</html>
